@@ -12,6 +12,9 @@ export async function registerPin(client: BotJS) {
     client.on("messageCreate", async (message: FluxerMessage) => {
         if (message.author.bot) return;
 
+        if (message.content.startsWith("p!")) return;
+        if (message.content.startsWith("p?")) return;
+
         if (!message.channel || !("send" in message.channel) || typeof message.channel.send !== "function") return;
 
         const pinData = await keyv.get(`${message.channel.id}_fluxer`);
