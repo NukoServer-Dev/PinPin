@@ -26,12 +26,10 @@ if (process.env.BOT_TYPE == "discord") {
     discordClient.on("clientReady", () => {
         console.log("Ready.")
     
-        setInterval(() => {
-            discordClient.user?.setActivity({
-                type: ActivityType.Custom,
-                name: "/pin <text>"
-            })
-        }, 10000)
+        discordClient.user?.setActivity({
+            type: ActivityType.Custom,
+            name: "/pin"
+        })
     })
 
     botClient.discordClient = discordClient
@@ -47,12 +45,10 @@ if (process.env.BOT_TYPE == "discord") {
     fluxerClient.on("ready", () => {
         console.log("Ready.")
     
-        setInterval(() => {
-            fluxerClient.user?.setPresence({
-                status: 'online',
-                customStatus: { text: 'p?pin' },
-            });
-        }, 10000)
+        fluxerClient.user?.setPresence({
+            status: 'online',
+            customStatus: { text: 'p?pin' },
+        });
     })
 
     botClient.fluxerClient = fluxerClient
