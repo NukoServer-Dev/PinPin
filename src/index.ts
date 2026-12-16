@@ -20,7 +20,7 @@ registerPin(botClient);
 
 if (process.env.BOT_TYPE == "discord") {
     const discordClient = new DiscordClient({
-        intents: [GatewayIntentBits.Guilds]
+        intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages]
     })
     
     botClient.discordClient = discordClient

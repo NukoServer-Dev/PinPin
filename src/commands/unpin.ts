@@ -11,8 +11,6 @@ const commandData: Commands = {
 }
 
 async function execute(context: CommandContext) {
-    let message: DiscordMessage | FluxerMessage
-
     if (context.interaction) {
         if (!context.interaction.memberPermissions?.has(PermissionFlagsBits.ManageChannels)) {
             await context.interaction.reply({

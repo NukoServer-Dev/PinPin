@@ -17,14 +17,14 @@ export async function registerPin(client: BotJS) {
 
         if (!message.channel || !("send" in message.channel) || typeof message.channel.send !== "function") return;
 
-        const pinData = await keyv.get(`${message.channel.id}_fluxer`);
+        const pinData = await keyv.get(`${message.channel.id}_${process.env.BOT_TYPE}`);
         if (!pinData) return;
 
-        if (processPins.get(message.channel.id + "_fluxer")) return;
+        if (processPins.get(message.channel.id + "_" + process.env.BOT_TYPE)) return;
 
         const pinJson = JSON.parse(pinData);
 
-        processPins.set(message.channel.id + "_fluxer", "1")
+        processPins.set(message.channel.id + "_" + process.env.BOT_TYPE, "1")
 
         await sleep(5000);
 
@@ -45,13 +45,11 @@ export async function registerPin(client: BotJS) {
             ]
         })
 
-        await keyv.set(`${message.channel.id}_fluxer`, JSON.stringify({
+        await keyv.set(`${message.channel.id}_${process.env.BOT_TYPE}`, JSON.stringify({
             "messageId": messagePin.id,
             "content": pinJson.content
         }))
 
-        processPins.delete(message.channel.id + "_fluxer")
-    }, {
-        allowSocialType: ["fluxer"]
+        processPins.delete(message.channel.id + "_" + process.env.BOT_TYPE)
     })
 }
