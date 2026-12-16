@@ -31,7 +31,7 @@ if (process.env.BOT_TYPE == "discord") {
                 type: ActivityType.Custom,
                 name: "/pin <text>"
             })
-        })
+        }, 10000)
     })
 
     botClient.discordClient = discordClient
@@ -52,7 +52,7 @@ if (process.env.BOT_TYPE == "discord") {
                 status: 'online',
                 customStatus: { text: 'p?pin' },
             });
-        })
+        }, 10000)
     })
 
     botClient.fluxerClient = fluxerClient
