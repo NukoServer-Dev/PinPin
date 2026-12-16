@@ -49,7 +49,6 @@ export async function loadCommands(client: BotJS) {
         const commandsPath = path.join(foldersPath, commandFile);
 
         if (fs.statSync(commandsPath).isDirectory()) continue;
-        console.log(commandFile);
 
         try {
             const imported = await import(pathToFileURL(commandsPath).href);

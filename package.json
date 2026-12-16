@@ -20,8 +20,10 @@
   "homepage": "https://github.com/NukoServer-Dev/BotJS-Example#readme",
   "dependencies": {
     "@fluxerjs/core": "^3.5.0",
+    "@keyv/sqlite": "^6.2.0",
     "@nekodev123/botjs": "^1.0.3",
     "discord.js": "^14.28.1",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "keyv": "^6.2.0"
   }
 }

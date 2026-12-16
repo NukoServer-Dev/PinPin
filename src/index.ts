@@ -5,16 +5,18 @@ import { Client as DiscordClient, GatewayIntentBits } from "discord.js"
 import { Client as FluxerClient } from "@fluxerjs/core";
 
 import { config } from "dotenv";
+import { registerPin } from "./events/pin.js";
 
 config();
 
 const botClient = new BotJS({
     allowSocialTypes: ["discord", "fluxer"],
     useSlashCommands: true,
-    commandPrefix: ["?"]
+    commandPrefix: ["p!", "p?"]
 })
 
 loadCommands(botClient);
+registerPin(botClient);
 
 if (process.env.BOT_TYPE == "discord") {
     const discordClient = new DiscordClient({
@@ -39,3 +41,7 @@ if (process.env.BOT_TYPE == "discord") {
         console.warn("FluxerのTokenが無効です。")
     }
 }
+
+process.on('unhandledRejection', (error) => {
+	console.error('Unhandled promise rejection:', error);
+});

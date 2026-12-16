@@ -15,10 +15,10 @@ async function execute(context: CommandContext) {
 
     if (context.interaction) {
         await context.interaction.editReply({
-            content: "Pong!"
+            content: "🏓Pong!"
         })
     } else {
-        await context.message.reply(`Pong!`)
+        await context.message.reply(`🏓Pong!`)
     }
 }
 
