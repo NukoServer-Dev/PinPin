@@ -64,6 +64,14 @@ if (process.env.BOT_TYPE == "discord") {
     }
 }
 
-process.on('unhandledRejection', (error) => {
-	console.error('Unhandled promise rejection:', error);
+process.on("uncaughtException", (error) => {
+    console.error("[Fatal] Uncaught Exception:", error);
+});
+
+process.on("warning", (warning) => {
+    console.warn("[Warning]", warning);
+});
+
+process.on("exit", (code) => {
+    console.log(`[Process] Exit code: ${code}`);
 });
