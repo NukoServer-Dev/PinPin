@@ -149,7 +149,7 @@ async function execute(context: CommandContext) {
 
     const text = typeof context.options.text === "string" ? context.options.text.trim() : "";
     if (!text) {
-        const usage = "固定する内容を指定してください。例: `p!pin 固定したい内容`";
+        const usage = "固定する内容を指定してください。\n例: `p?pin 固定したい内容`";
         if (context.interaction) {
             await context.interaction.reply({ flags: [MessageFlags.Ephemeral], content: usage });
         } else {
