@@ -8,7 +8,6 @@ import { setTimeout as sleep } from 'node:timers/promises';
 export const processPins = new Collection();
 
 export async function registerPin(client: BotJS) {
-    // Fluxer版
     client.on("messageCreate", async (message: FluxerMessage) => {
         if (message.author.bot) return;
 

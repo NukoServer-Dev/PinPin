@@ -6,6 +6,7 @@ import { Client as FluxerClient } from "@fluxerjs/core";
 
 import { config } from "dotenv";
 import { registerPin } from "./events/pin.js";
+import { registerReady } from "./events/ready.js";
 
 config();
 
@@ -17,6 +18,7 @@ const botClient = new BotJS({
 
 loadCommands(botClient);
 registerPin(botClient);
+registerReady(botClient);
 
 if (process.env.BOT_TYPE == "discord") {
     const discordClient = new DiscordClient({
