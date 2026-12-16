@@ -7,7 +7,8 @@ const commandName = "unpin";
 const commandData: Commands = {
   name: "unpin",
   description: "固定メッセージを削除します。",
-  allowSocialType: ["discord", "fluxer"]
+  allowSocialType: ["discord", "fluxer"],
+  options: []
 }
 
 async function execute(context: CommandContext) {
