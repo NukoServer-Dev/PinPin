@@ -15,7 +15,6 @@ export async function registerContext(client: BotJS) {
                 type: ApplicationCommandType.Message,
                 default_member_permissions: PermissionFlagsBits.ManageChannels.toString(),
             });
-            console.log(res)
             console.log(`${CONTEXT_COMMAND_NAME}を登録しました。`);
         } catch (error) {
             console.error("登録失敗: ", error);
