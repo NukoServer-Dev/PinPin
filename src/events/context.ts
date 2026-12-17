@@ -10,11 +10,12 @@ export async function registerContext(client: BotJS) {
 
     discordClient.once("clientReady", async () => {
         try {
-            await discordClient.application?.commands.create({
+            const res = await discordClient.application?.commands.create({
                 name: CONTEXT_COMMAND_NAME,
                 type: ApplicationCommandType.Message,
                 default_member_permissions: PermissionFlagsBits.ManageChannels.toString(),
             });
+            console.log(res)
             console.log(`${CONTEXT_COMMAND_NAME}を登録しました。`);
         } catch (error) {
             console.error("登録失敗: ", error);
