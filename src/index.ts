@@ -11,6 +11,11 @@ import { registerContext } from "./events/context.js";
 config();
 
 const args = process.argv.slice(2);
+if (args[0] == "sync") {
+    console.log("Mode: SyncMode")
+} else {
+    console.log("Mode: NormalMode")
+}
 
 const botClient = new BotJS({
     allowSocialTypes: ["discord", "fluxer"],
