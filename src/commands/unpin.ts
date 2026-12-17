@@ -13,6 +13,14 @@ const commandData: Commands = {
 
 async function execute(context: CommandContext) {
     if (context.interaction) {
+        if (!context.interaction.guildId) {
+            await context.interaction.reply({
+                flags: [MessageFlags.Ephemeral],
+                content: "このコマンドはサーバーで実行してください。"
+            });
+            return;
+        }
+
         if (!context.interaction.memberPermissions?.has(PermissionFlagsBits.ManageChannels)) {
             await context.interaction.reply({
                 flags: [MessageFlags.Ephemeral],
@@ -28,6 +36,13 @@ async function execute(context: CommandContext) {
 
         await keyv.delete(`${channel.id}_${context.socialType}`)
     } else {
+        if (!context.message.guildId) {
+            await context.message.reply({
+                content: "このコマンドはサーバーで実行してください。"
+            });
+            return;
+        }
+
         const permissions = context.message.member?.permissions;
         const hasManageChannels = typeof permissions === "string"
             ? new PermissionsBitField(BigInt(permissions)).has(PermissionFlagsBits.ManageChannels)

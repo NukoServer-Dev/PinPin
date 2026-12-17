@@ -10,7 +10,7 @@ import {
     TextInputBuilder,
     TextInputStyle,
 } from "discord.js";
-import { keyv } from "../lib/db.js";
+import { savePinMessage } from "../lib/pin.js";
 
 const commandName = "pin";
 const commandData: Commands = {
@@ -27,33 +27,18 @@ const commandData: Commands = {
   allowSocialType: ["discord", "fluxer"]
 }
 
-function buildPinEmbed(content: string) {
-    return {
-        description: content,
-        footer: {
-            text: "PinPin 固定メッセージ"
-        },
-        color: 5763719
-    };
-}
-
-async function savePinMessage(channel: { id: string; send: (options: any) => Promise<any> }, content: string, socialType: string) {
-    const message = await channel.send({
-        embeds: [buildPinEmbed(content)]
-    });
-
-    await keyv.set(`${channel.id}_${socialType}`, JSON.stringify({
-        "messageId": message.id,
-        "content": content
-    }));
-
-    return message;
-}
-
 async function execute(context: CommandContext) {
     const isDiscordSlash = context.source === "slash" && context.socialType === "discord" && context.interaction;
 
     if (isDiscordSlash && context.interaction) {
+        if (!context.interaction.guildId) {
+            await context.interaction.reply({
+                flags: [MessageFlags.Ephemeral],
+                content: "このコマンドはサーバーで実行してください。"
+            });
+            return;
+        }
+
         if (!context.interaction.memberPermissions?.has(PermissionFlagsBits.ManageChannels)) {
             await context.interaction.reply({
                 flags: [MessageFlags.Ephemeral],
@@ -124,6 +109,13 @@ async function execute(context: CommandContext) {
         return;
     }
 
+    if (!context.message.guildId) {
+        await context.message.reply({
+            content: "このコマンドはサーバーで実行してください。"
+        });
+        return;
+    }
+    
     // Message command (Discord/Fluxer) or non-slash fallback
     let hasManageChannels = false;
     if (context.interaction) {

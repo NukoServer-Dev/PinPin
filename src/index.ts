@@ -6,6 +6,7 @@ import { Client as FluxerClient } from "@fluxerjs/core";
 
 import { config } from "dotenv";
 import { registerPin } from "./events/pin.js";
+import { registerContext } from "./events/context.js";
 
 config();
 
@@ -34,10 +35,12 @@ if (process.env.BOT_TYPE == "discord") {
 
     botClient.discordClient = discordClient
 
+    registerContext(botClient);
+
     if (process.env.DISCORD_TOKEN) {
         botClient.login(process.env.BOT_TYPE, process.env.DISCORD_TOKEN)
     } else {
-        console.warn("DiscordのTokenが無効です。")
+        console.warn("DiscordのTokenがありません。")
     }
 } else if (process.env.BOT_TYPE == "fluxer") { // FluxerBot
     const fluxerClient = new FluxerClient({})
@@ -56,7 +59,7 @@ if (process.env.BOT_TYPE == "discord") {
     if (process.env.FLUXER_TOKEN) {
         botClient.login(process.env.BOT_TYPE, process.env.FLUXER_TOKEN)
     } else {
-        console.warn("FluxerのTokenが無効です。")
+        console.warn("FluxerのTokenがありません。")
     }
 }
 
