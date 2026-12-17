@@ -10,10 +10,13 @@ import { registerContext } from "./events/context.js";
 
 config();
 
+const args = process.argv.slice(2);
+
 const botClient = new BotJS({
     allowSocialTypes: ["discord", "fluxer"],
     useSlashCommands: true,
-    commandPrefix: ["p!", "p?"]
+    commandPrefix: ["p!", "p?"],
+    autoSyncSlashCommands: args[0] == "sync"
 })
 
 loadCommands(botClient);
