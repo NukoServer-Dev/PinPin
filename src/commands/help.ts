@@ -1,4 +1,5 @@
 import type { CommandContext, Commands } from "@nekodev123/botjs";
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
 
 const commandName = "help";
 const commandData: Commands = {
@@ -24,7 +25,16 @@ async function execute(context: CommandContext) {
 \`/help\` PinPinの使い方を表示します。
 \`メッセージを固定\` 送信したメッセージをピン留めします。`, color: 5793266
                 }
-            ]
+            ],
+            components: [{
+                type: 1,
+                components: [{
+                    type: 2,
+                    label: "ぬこぬこサーバー",
+                    url: "https://nuko-server.xyz",
+                    style: ButtonStyle.Link
+                }]
+            }]
         })
     } else {
         await context.message.reply({
